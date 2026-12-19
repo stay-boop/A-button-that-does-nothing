@@ -1,34 +1,47 @@
+ @font-face {
+        font-family: "AugiePixel";
+        src: url(augiepixel.ttf) format("truetype");
+    }
+
 body {
-    background-color: #fff7f0;
-    color: #2a1a14;
-    font-family:system-ui, sans-serif;
+    background:  linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url(bg.gif) center / cover no-repeat fixed;
+    color: #de9798;
+    font-family:"AugiePixel", sans-serif;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 24ppx;
+    gap: 0px;
     min-height: 100vh;
     margin: 0;
     text-align: center;
 }
+h1 {
+    font-size: 56px;
+    margin: 0;
+    text-shadow: 2px 2px 0 black;
+}
 #msg{
-    min-height: 3em;
+    min-height: 1.5em;
     max-width: 30ch;
-    font-size: 20px;
-    color: #7a5f55;
+    font-size: 30px;
+    color: #ca866d;
+    gap: 20px;
+    text-shadow: 2px 2px 0 black;
 }
 #btn{
-    width: 200px;
-    height: 200px;
+    width: 280px;
+    height: 280px;
     border-radius: 50%;
     border: none;
     cursor: pointer;
     background-color : #e5322d;
     color: white;
-    font-size :20px;
+    font-size :54px;
     font-weight: bold;
     box-shadow: 0 10px 0 #a31f1b;
     transition: transform 0.08s, box-shadow 0.08s;
+    font-family:inherit;
 }
 #btn:active {
     transform: translateY(8px);
@@ -39,4 +52,10 @@ body {
 }
 @keyframes shake {
     25% { transform: translateX(-10px) rotate(-3deg); }
+    75% { transform: translate(10px) rotate(3deg); }
+}
+#count {
+font-size: 35px;
+color: #9e8278;
+text-shadow: 2px 2px 0 black;
 }
