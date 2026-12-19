@@ -15,5 +15,28 @@ body {
     min-height: 3em;
     max-width: 30ch;
     font-size: 20px;
-    color
+    color: #7a5f55;
+}
+#btn{
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background-color : #e5322d;
+    color: white;
+    font-size :20px;
+    font-weight: bold;
+    box-shadow: 0 10px 0 #a31f1b;
+    transition: transform 0.08s, box-shadow 0.08s;
+}
+#btn:active {
+    transform: translateY(8px);
+    box-shadow: 0 2px 0 #a31f1b;
+}
+#btn.shake {
+    animation: shake 0.04s;
+}
+@keyframes shake {
+    25% { transform: translateX(-10px) rotate(-3deg); }
 }
