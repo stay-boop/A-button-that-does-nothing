@@ -56,7 +56,7 @@
     particles.forEach(function (p) {
         p.x += p.vx;
         p.y += p.vy;
-        p.vy += 0.6;
+        p.vy += 0.06;
         p.life--;
         ctx.fillStyle = "hsla(" + p.hue + ", 100%, 60%, " + Math.min(1, p.life / 30) + ")";
         ctx.fillsRect(p.x, p.y, 4, 4);
@@ -68,18 +68,30 @@
    function fireworks() {
     let shots = 0;
     const timer = setInterval(function () {
-        clicks++;
-        count.textContent = "clicks:" + clicks;
-
-        btn.classList.remove("shake");
-        void btn.offsetWidth;
-        if (clicks >= 8 && clicks % 2 === 0) {
-            btn.classList.add("shake");
-        }
-        if (clicks === 16) {
-            msg.textContent = lines[clicks];
-        } else {
-            msg.textContent = clicks % 2 ? "the fireworks  were fake. so is this" :
-        }
-    }
+        burst (
+            canvas.width * (0.15 + Math.random() * 0.7),
+            canvas.height * (0.1 + Math.random() * 0.4)
+        );
+        shots++;
+        if (shots > 14) clearInterval(timer);
+    }, 260);
    }
+
+   btn.addEventListener("click", function () {
+    clicks++;
+    count.textContent = "clicks: " + clicks;
+
+    btn.classList.remove("shake");
+    void btn.offsetWidth;
+    if (clicks >= 8 && clicks % 2 === 0){
+        btn.classList.add("shake");
+    }
+    if (clicks === 16) {
+        msg.textContent = "congratulations! you achived... nothing.";
+        fireworks();
+    } else if (lines[clicks]) {
+        msg.textContent = lines[clicks];
+    } else {
+        msg.textContent = clicks % 2 ? "the fireworks were fake. so is this (ó﹏ò｡)" : "still nothing.legend(ᵕ⸝⸝• ᴗ •)";
+    }
+   });
