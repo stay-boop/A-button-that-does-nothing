@@ -3,12 +3,12 @@
    const btn = document.getElementById("btn");
    const msg = document.getElementById("msg");
    const count = document.getElementById("count");
-   const canvas = document.getElementById("canvas");
-   const ctx = canvas.getContent("2d");
+   const canvas = document.getElementById("fx");
+   const ctx = canvas.getContext("2d");
    
    const lines = {
     1: "Nothing happend. shocking , i know ;]",
-    2 : "still noothing. the button works as intented ( ◡̀  ̫ ◡́) ✧.",
+    2 : "still nothing. the button works as intented ( ◡̀  ̫ ◡́) ✧.",
     3 :"you`re really committed to this.",
     4: "okay that one felt diffrent. it wasn't.",
     5: "have you concidered a hobby (ᵕ—ᴗ—)?",
@@ -20,8 +20,8 @@
     11: "this is getting weird for both of us.",
     12: "i respect the dedication, honestly",
     13: "one more (ig) and something happens (ᵕ⸝⸝• ᴗ •).",
-    14:" you thought >-< ?",
-    15: " just kidding. nothing.",
+    14: "you thought >-< ?",
+    15: "just kidding. nothing.",
    };
    let particles = [];
 
@@ -30,5 +30,56 @@
     canvas.height = window.innerHeight;
    }
    resize ();
-   window.addEventListener("resize", resize)
+   window.addEventListener("resize", resize);
 
+   function burst(x, y) {
+    const hue = Math.random() * 360;
+    for (let i = 0; i < 60; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 2 + Math.random() * 5;
+        particles.push({
+            x: x,
+            y: y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 60 + Math.random() * 30,
+            hue: hue + Math.random() * 40,
+        });
+    }
+   }
+   
+   function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    particles = particles.filter(function (p) {
+        return p.life > 0;
+    });
+    particles.forEach(function (p) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.6;
+        p.life--;
+        ctx.fillStyle = "hsla(" + p.hue + ", 100%, 60%, " + Math.min(1, p.life / 30) + ")";
+        ctx.fillsRect(p.x, p.y, 4, 4);
+    });
+    requestAnimationFrame(animate);
+   }
+   animate();
+
+   function fireworks() {
+    let shots = 0;
+    const timer = setInterval(function () {
+        clicks++;
+        count.textContent = "clicks:" + clicks;
+
+        btn.classList.remove("shake");
+        void btn.offsetWidth;
+        if (clicks >= 8 && clicks % 2 === 0) {
+            btn.classList.add("shake");
+        }
+        if (clicks === 16) {
+            msg.textContent = lines[clicks];
+        } else {
+            msg.textContent = clicks % 2 ? "the fireworks  were fake. so is this" :
+        }
+    }
+   }
