@@ -59,7 +59,7 @@
         p.vy += 0.06;
         p.life--;
         ctx.fillStyle = "hsla(" + p.hue + ", 100%, 60%, " + Math.min(1, p.life / 30) + ")";
-        ctx.fillsRect(p.x, p.y, 4, 4);
+        ctx.fillRect(p.x, p.y, 4, 4);
     });
     requestAnimationFrame(animate);
    }
@@ -95,3 +95,4 @@
         msg.textContent = clicks % 2 ? "the fireworks were fake. so is this (ó﹏ò｡)" : "still nothing.legend(ᵕ⸝⸝• ᴗ •)";
     }
    });
+   

@@ -4,7 +4,7 @@
     }
 
 body {
-    background:  linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.5)), url(bg.gif) center / cover no-repeat fixed;
+    background:  linear-gradient(rgba(5, 5, 5, 0.63),rgba(0, 0, 0, 0.816)), url(bg.gif) center / cover no-repeat fixed;
     color: #de9798;
     font-family:"AugiePixel", sans-serif;
     display: flex;
