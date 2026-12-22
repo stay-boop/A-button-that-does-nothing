@@ -72,6 +72,7 @@
             canvas.width * (0.15 + Math.random() * 0.7),
             canvas.height * (0.1 + Math.random() * 0.4)
         );
+        clickSound();
         shots++;
         if (shots > 40) clearInterval(timer);
     }, 260);
@@ -86,10 +87,30 @@ function clickSound() {
     if (audioCtx.state === "suspended") audioCtx.resume();
 
     const t = audioCtx.currentTime;
-    const osc = audioCtx.create0scillator();
+    const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-}
 
+    osc.type = "square";
+    osc.frequency.setValueAtTime(400 + Math.min(clicks, 30)* 30, t);
+    osc.frequency.exponentialRampToValueAtTime(150, t + 0.05);
+    gain.gain.setValueAtTime(0.15, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+
+    osc.connect(gain).connect(audioCtx.destination);
+    osc.start(t);
+    osc.stop(t + 0.06);
+
+}
+const muteBtn = document.createElement("button");
+muteBtn.textContent = "🔊";
+muteBtn.style.cssText = "position:fixed; top:10px; right:10px; z-index:10;";
+document.body.appendChild(muteBtn);
+
+muteBtn.addEventListener("click", function () {
+    muted = !muted;
+     faah.muted = muted;
+     muteBtn.textContent = muted ? "🔇" : "🔊";
+});
    btn.addEventListener("click", function () {
     clicks++;
     clickSound();
