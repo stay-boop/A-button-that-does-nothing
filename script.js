@@ -68,17 +68,32 @@
    function fireworks() {
     let shots = 0;
     const timer = setInterval(function () {
-        burst (
+        burst ( 
             canvas.width * (0.15 + Math.random() * 0.7),
             canvas.height * (0.1 + Math.random() * 0.4)
         );
         shots++;
-        if (shots > 14) clearInterval(timer);
+        if (shots > 40) clearInterval(timer);
     }, 260);
    }
+const faah = new Audio("faaahhh.mp3");
+let audioCtx;
+let muted = false;
+
+function clickSound() {
+    if (muted) return;
+    audioCtx = audioCtx || new AudioContext();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+
+    const t = audioCtx.currentTime;
+    const osc = audioCtx.create0scillator();
+    const gain = audioCtx.createGain();
+}
 
    btn.addEventListener("click", function () {
     clicks++;
+    clickSound();
+    document.title = "stop clicking (" + clicks +")";
     count.textContent = "clicks: " + clicks;
 
     btn.classList.remove("shake");
@@ -87,12 +102,18 @@
         btn.classList.add("shake");
     }
     if (clicks === 16) {
-        msg.textContent = "congratulations! you achived... nothing.";
+        msg.textContent = "congratulations! you achieved .... nothing.";
         fireworks();
+        faah.currentTime = 0;
+        faah.play();
     } else if (lines[clicks]) {
         msg.textContent = lines[clicks];
     } else {
         msg.textContent = clicks % 2 ? "the fireworks were fake. so is this (ó﹏ò｡)" : "still nothing.legend(ᵕ⸝⸝• ᴗ •)";
     }
+    if (clicks > 20) {
+        btn.style.position = "fixed";
+        btn.style.left = Math.random() * (window.innerWidth - btn.offsetWidth) + "px";
+         btn.style.top = Math.random() * (window.innerHeight - btn.offsetHeight) + "px";
+    }
    });
-   
