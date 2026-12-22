@@ -25,7 +25,7 @@ h1 {
     min-height: 2em;
     max-width: 50ch;
     font-size: 32px;
-    font-weight: semibold;
+    font-weight: 600;
     color: #ca866d;
     text-shadow: 2px 2px 0 black;
 }
@@ -46,6 +46,11 @@ h1 {
 #btn:active {
     transform: translateY(8px);
     box-shadow: 0 2px 0 #a31f1b;
+    #btn:focus,
+    #btn:focus-visible {
+        outline: none;
+        -webkit-tap-highlight-color:transparent;
+    }
 }
 #btn.shake {
     animation: shake 0.4s;
