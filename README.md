@@ -28,4 +28,4 @@ i love ragebaiting and being in a phase where i am still learning web dev , this
 - Font: AugiePixel !!!
 
 - ## Ai useage
-  It was used to decide the color of the button and  to fix few bugs that got me stuck !!
+  It was used to decide the color of the button
